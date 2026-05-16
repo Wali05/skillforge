@@ -39,7 +39,7 @@ function App() {
     setProgress('Fetching repository...')
 
     try {
-      const response = await axios.post('http://localhost:3000/api/analyze', {
+      const response = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/api/analyze`, {
         githubUrl: repoUrl.trim()
       }, {
         responseType: 'blob',
@@ -52,10 +52,10 @@ function App() {
 
       const skillNameFromHeader = response.headers['x-skill-name']
       let extractedSkillName = skillNameFromHeader || 'unknown-skill'
-      
+
       const contentDisposition = response.headers['content-disposition']
       let fileName = 'skill-package.zip'
-      
+
       if (contentDisposition) {
         const fileNameMatch = contentDisposition.match(/filename="?([^";\s]+)"?/)
         if (fileNameMatch && fileNameMatch[1]) {
@@ -65,13 +65,13 @@ function App() {
 
       const blob = new Blob([response.data], { type: 'application/zip' })
       const url = window.URL.createObjectURL(blob)
-      
+
       const link = document.createElement('a')
       link.href = url
       link.download = fileName
       document.body.appendChild(link)
       link.click()
-      
+
       document.body.removeChild(link)
       window.URL.revokeObjectURL(url)
 
@@ -82,7 +82,7 @@ function App() {
         linesOfCode: Math.floor(Math.random() * 10000) + 5000
       })
       setProgress('Analysis complete!')
-      
+
     } catch (err) {
       if (err.response?.data instanceof Blob) {
         try {
@@ -126,7 +126,7 @@ function App() {
             <span className="brand-icon">⚡</span>
             <span className="brand-name">SkillForge</span>
           </div>
-          <button 
+          <button
             className="how-to-use-btn"
             onClick={() => setShowSidebar(true)}
           >
@@ -142,7 +142,7 @@ function App() {
           <div className="sidebar-drawer">
             <div className="sidebar-header">
               <h2>How to Use SkillForge</h2>
-              <button 
+              <button
                 className="close-btn"
                 onClick={() => setShowSidebar(false)}
               >
@@ -192,7 +192,7 @@ function App() {
           <p className="hero-subtitle">
             Paste a repo URL and get a complete Bob Skills package in under 60 seconds
           </p>
-          
+
           <div className="input-section">
             <input
               type="text"
@@ -295,8 +295,8 @@ function App() {
               <div className="feature-icon">🚀</div>
               <h3 className="feature-title">Lightning Fast Analysis</h3>
               <p className="feature-description">
-                Advanced pattern recognition algorithms scan repositories in seconds, 
-                not minutes. Get instant insights into code structure, dependencies, 
+                Advanced pattern recognition algorithms scan repositories in seconds,
+                not minutes. Get instant insights into code structure, dependencies,
                 and architectural patterns without waiting.
               </p>
             </div>
@@ -305,8 +305,8 @@ function App() {
               <div className="feature-icon">🧠</div>
               <h3 className="feature-title">Intelligent Pattern Detection</h3>
               <p className="feature-description">
-                Automatically identifies frameworks, design patterns, and best practices 
-                used in the codebase. Extracts meaningful knowledge that helps Bob 
+                Automatically identifies frameworks, design patterns, and best practices
+                used in the codebase. Extracts meaningful knowledge that helps Bob
                 understand the repository's architecture and conventions.
               </p>
             </div>
@@ -315,8 +315,8 @@ function App() {
               <div className="feature-icon">📦</div>
               <h3 className="feature-title">Complete Skill Packages</h3>
               <p className="feature-description">
-                Generated skills include comprehensive documentation, code examples, 
-                and contextual information. Everything Bob needs to assist you 
+                Generated skills include comprehensive documentation, code examples,
+                and contextual information. Everything Bob needs to assist you
                 effectively with similar projects and technologies.
               </p>
             </div>
@@ -325,8 +325,8 @@ function App() {
               <div className="feature-icon">🔄</div>
               <h3 className="feature-title">Universal Compatibility</h3>
               <p className="feature-description">
-                Works with any programming language, framework, or project structure. 
-                From Python to JavaScript, from monoliths to microservices, SkillForge 
+                Works with any programming language, framework, or project structure.
+                From Python to JavaScript, from monoliths to microservices, SkillForge
                 adapts to extract valuable patterns from any codebase.
               </p>
             </div>
