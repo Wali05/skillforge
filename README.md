@@ -14,12 +14,11 @@ SkillForge reads your entire repository — patterns, conventions, architecture,
 ```mermaid
 graph TD
     A[User pastes GitHub URL] --> B[SkillForge fetches repo files via GitHub API]
-    B --> C[Sends code to IBM Bob for analysis]
-    C --> D[Bob identifies patterns, conventions, architecture, testing style]
-    D --> E[Bob generates 4 Skills .md files]
-    E --> F[SkillForge packages everything into a ZIP]
-    F --> G[User downloads and drops files into .bob/skills/]
-    G --> H[Bob now behaves like it knows your codebase]
+    B --> C[patternEngine.js extracts patterns and conventions]
+    C --> D[outputBuilder.js generates the 4 skill files]
+    D --> E[SkillForge packages everything into a ZIP]
+    E --> F[User downloads and drops files into .bob/skills/]
+    F --> G[Bob now behaves like it knows your codebase]
 ```
 
 ## Generated Skills
@@ -45,8 +44,8 @@ Python, TypeScript, JavaScript, Go, Java, Ruby
 
 ## Technical Highlights
 
-### 1. Bob as the Intelligence Engine
-SkillForge doesn't use generic templates or regex pattern matching. IBM Bob reads the actual repository with full context awareness and writes Skills that contain real code examples extracted from YOUR codebase — not placeholder text.
+### 1. Built with IBM Bob Throughout Development
+IBM Bob was used extensively throughout the development of SkillForge — writing the core code, generating sample skills for testing, and reviewing the codebase for improvements. Every step of the development process is documented in the Bob session exports found in the `bob_sessions/` directory, providing complete transparency into how the project was built.
 
 ### 2. GitHub API Integration
 SkillForge fetches the file tree and content of any public GitHub repo without requiring authentication. The backend intelligently selects the most important files — entry points, routers, models, tests — to stay within Bob's context window while maximizing signal.
@@ -78,8 +77,8 @@ App runs on http://localhost:5175
 
 ## Example Repositories to Try
 - https://github.com/tiangolo/full-stack-fastapi-template
-- https://github.com/expressjs/express
-- https://github.com/django/django
+- https://github.com/gothinkster/node-express-realworld-example-app
+- https://github.com/Wali05/courier
 
 ## IBM Bob Session Exports
 All Bob task session reports are in bob_sessions/ as required for judging. These exports show exactly how Bob was used to analyze repositories and generate Skills throughout development.
